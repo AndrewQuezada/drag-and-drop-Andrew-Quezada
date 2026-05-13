@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>drag and drop</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h2>Drag and Drop</h2>
+
+    <diV id="box" draggable="true">Drag Me</diV>
+    <div id="dropZone">Drop Here</div>
+    <!--Targe where it can be droped-->
+    <script>
+        const box = document.getElementById("box");
+        //find the drag able box and stores it as a varable
+
+        const dropZone = document.getElementById("dropZone");
+        //finds the drop zone and stores it as a varable
+        
+
+
+        box.addEventListener("dragstart", function(event){
+            //runs when draging begans
+            event.dataTransfer.setData("text", event.target.id);
+            //saves the id as a dragable element
+
+        });
+
+        dropZone.addEventListener("dragover", function(event){
+            //runs repaly wall the drabel item is in drop zone
+            event.preventDefault();
+            //prevents the defail blocking behaver
+
+        });
+
+        dropZone.addEventListener("dragenter", function(event){
+            //runs whenthe drag item first enters
+            event.preventDefault();
+            //helps keep the area drop taget
+            dropZone.classList.add("hovered");
+            //adds css to drop zone
+        });
+
+        dropZone.addEventListener("dragleave", function(event){
+            //runs when the item leaves the zone
+            dropZone.classList.remove("hovered");
+            //removes the css color
+        });
+
+        dropZone.addEventListener("drop", function(event){
+            //runs when the draged item is dropedinto the drop zone
+            event.preventDefault();
+            //stops the defaul behaiver
+            const id = event.dataTransfer.getData("text");
+
+            const dragElement = document.getElementById(id);
+            //uses that id to find thr real drag element
+            dropZone.textContent = "";
+            //remove the words
+            dropZone.classList.remove("hovered");
+            //revemet the backgornd in hover
+
+            dragElement.style.margin = "0";
+            //remove old auto margin so it fits in zone
+
+            dropZone.appendChild(dragElement);
+        });
+        
+    </script>
+</body>
+</html>
